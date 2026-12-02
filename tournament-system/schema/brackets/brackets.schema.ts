@@ -1,19 +1,26 @@
 import { z } from "zod";
+import { DivisionTournamentIdSchema } from "@/schema/tournament/tournament.schema";
+
+
+export const BracketIdSchema = z.uuid()
+
 
 export const CreateBracketSchema = z.object({
-  tournament_id: z.uuid(),
-  weight_division: z.string(),
-  format: z.string().default("single-elimination"),
+  division_tournament_id: DivisionTournamentIdSchema,
+  bracket_name: z.string(),
 });
 
 export const ReadBracketSchema = CreateBracketSchema.extend({
-  bracket_id: z.uuid(),
+  bracket_id: BracketIdSchema,
 });
 
 export const UpdateBracketSchema = CreateBracketSchema.partial();
 
 export const DeleteBracketSchema = z.object({
-  bracket_id: z.uuid(),
+  bracket_id: BracketIdSchema,
 });
 
-//TO EDIT
+export type BracketSchemaType = z.infer<typeof ReadBracketSchema>;
+export type CreateBracketSchemaType = z.infer<typeof CreateBracketSchema>;
+export type UpdateBracketSchemaType = z.infer<typeof UpdateBracketSchema>;
+export type DeleteBracketSchemaType = z.infer<typeof DeleteBracketSchema>;

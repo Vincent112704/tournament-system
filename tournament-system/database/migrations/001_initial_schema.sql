@@ -11,7 +11,7 @@ CREATE TABLE public.tournament (
 
 CREATE TABLE public.player (
     player_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    name text NOT NULL CHECK (btrim(name) <> ''),
+    name text NOT NULL CHECK (btrim(name) <> ''), 
     age integer NOT NULL CHECK (age >= 0),
     coach text NOT NULL CHECK (btrim(coach) <> ''),
     team text NOT NULL CHECK (btrim(team) <> '')

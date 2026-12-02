@@ -1,0 +1,3 @@
+TODO:
+    - Update Player table name column. Currently name column is full name of player it has to be decomposed to:
+    LastName, FirstName, MiddleName so players can be filtered by LastName

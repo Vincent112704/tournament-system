@@ -1,8 +1,9 @@
 import { z } from "zod";
 
 
-const DivisionNameSchema = z.string()
-const TournamentIdSchema = z.uuid()
+export const DivisionNameSchema = z.string()
+export const TournamentIdSchema = z.uuid()
+export const DivisionTournamentIdSchema = z.uuid()
 
 export const CreateTournamentSchema = z.object({
   tournament_name: z.string(),
@@ -32,7 +33,7 @@ export const WeightDivisionSchema = z.object({
 
 export const DivisionTournamentSchema = z.object({
   tournament_id: TournamentIdSchema,
-  division_tournament_id: z.uuid(),
+  division_tournament_id: DivisionTournamentIdSchema,
   division_name: DivisionNameSchema,
 
 });
@@ -40,6 +41,3 @@ export const DivisionTournamentSchema = z.object({
 export type DivisionTournamentSchemaType = z.infer<typeof DivisionTournamentSchema>;
 export type TournamentSchemaType = z.infer<typeof TournamentSchema>;
 
-//STLL IN REVIEW
-//TO DECiDE
-// * Should TournamentPlayer be in players.schema.ts or tournament.schema.ts?

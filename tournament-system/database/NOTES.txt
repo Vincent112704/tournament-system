@@ -1,3 +1,18 @@
 TODO:
     - Update Player table name column. Currently name column is full name of player it has to be decomposed to:
     LastName, FirstName, MiddleName so players can be filtered by LastName
+    - DEBUG dcokerfile seed.sql script because it is causing an error when starting docker compose
+
+    refer to this error message:
+
+    tournament-db  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/999_seeds.sql
+    tournament-db  | INSERT 0 3
+    tournament-db  | 2026-12-07 06:14:26.457 UTC [56] ERROR:  null value in column "time" of relation "tournament" violates not-null constraint
+    tournament-db  | 2026-12-07 06:14:26.457 UTC [56] DETAIL:  Failing row contains (7055bf25-ded3-4b37-8545-4d0cef3b6c25, DUMAA Open 2025, 2025-08-15, Dumaguete City Gymnasium, null, DUMAA Organizing Committee).
+    tournament-db  | 2026-12-07 06:14:26.457 UTC [56] STATEMENT:  INSERT INTO public.tournament (tournament_name, date, venue, organizer) VALUES
+    tournament-db  |            ('DUMAA Open 2025', '2025-08-15', 'Dumaguete City Gymnasium', 'DUMAA Organizing Committee');
+    tournament-db  | psql:/docker-entrypoint-initdb.d/999_seeds.sql:16: ERROR:  null value in column "time" of relation "tournament" violates not-null constraint
+    tournament-db  | DETAIL:  Failing row contains (7055bf25-ded3-4b37-8545-4d0cef3b6c25, DUMAA Open 2025, 2025-08-15, Dumaguete City Gymnasium, null, DUMAA Organizing Committee).
+    tournament-db exited with code 3
+    Container tournament-db Error dependency db failed to start
+    dependency failed to start: container tournament-db exited (3)

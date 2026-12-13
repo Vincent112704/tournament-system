@@ -12,8 +12,8 @@ INSERT INTO public.weight_division (division_name, min_weight, max_weight) VALUE
     ('Heavyweight',  81.00, 100.00);
 
 -- 2. A single tournament (adjust dates/venue/organiser as needed)
-INSERT INTO public.tournament (tournament_name, date, venue, organizer) VALUES
-    ('DUMAA Open 2025', '2025-08-15', 'Dumaguete City Gymnasium', 'DUMAA Organizing Committee');
+INSERT INTO public.tournament (tournament_name, date, venue, time,organizer) VALUES
+    ('DUMAA Open 2025', '2025-08-15', 'Dumaguete City Gymnasium', '09:00', 'DUMAA Organizing Committee');
 
 -- 3. Link the tournament to each weight division (one division_tournament row per weight class)
 --    We pick the tournament we just inserted (the most recent one).

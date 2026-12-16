@@ -1,4 +1,24 @@
 TODO:
     - Update Player table name column. Currently name column is full name of player it has to be decomposed to:
     LastName, FirstName, MiddleName so players can be filtered by LastName
-    - confirm database is loaded w/ seed data
+    - confirm database is loaded w/ seed data: Not yet fixed. there is a problem with loading seed script
+    - refer to this error:
+        2026-12-16 14:23:07.175 UTC [56] ERROR:  column "division_tournament_id" does not exist at character 183
+tournament-db  | 2026-12-16 14:23:07.175 UTC [56] HINT:  Perhaps you meant to reference the column "division_tournament.division_tournament" or the column "tournament_player.division_tournament".
+tournament-db  | 2026-12-16 14:23:07.175 UTC [56] STATEMENT:  INSERT INTO public.tournament_player (player_id, division_tournament, registered_weight_kg) VALUES
+tournament-db  |            ((SELECT player_id FROM public.player WHERE name = 'John Doe'),
+tournament-db  |             (SELECT division_tournament_id FROM public.division_tournament WHERE division_name = 'Lightweight'),
+tournament-db  |             60.00),                       -- John’s weight falls in Lightweight
+tournament-db  | 
+tournament-db  |            ((SELECT player_id FROM public.player WHERE name = 'Jane Smith'),
+tournament-db  |             (SELECT division_tournament_id FROM public.division_tournament WHERE division_name = 'Middleweight'),
+tournament-db  |             70.00),                       -- Jane’s weight falls in Middleweight
+tournament-db  | 
+tournament-db  |            ((SELECT player_id FROM public.player WHERE name = 'Mike Brown'),
+tournament-db  |             (SELECT division_tournament_id FROM public.division_tournament WHERE division_name = 'Heavyweight'),
+tournament-db  |             85.00);
+tournament-db  | psql:/docker-entrypoint-initdb.d/999_seeds.sql:44: ERROR:  column "division_tournament_id" does not exist
+tournament-db  | LINE 3:      (SELECT division_tournament_id FROM public.division_tou...
+tournament-db  |                      ^
+tournament-db  | HINT:  Perhaps you meant to reference the column "division_tournament.division_tournament" or the column "tournament_player.division_tournament".
+Container tournament-db Error dependency db failed to start

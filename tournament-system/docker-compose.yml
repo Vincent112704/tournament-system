@@ -4,6 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: dev
     container_name: tournament-app
     environment:
       DATABASE_URL: postgres://postgres:${DB_PASSWORD}@db:5432/tournament_db
@@ -13,6 +14,23 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - node_modules/
+            - .next/
+            - package.json
+            - pnpm-lock.yaml
+            - pnpm-workspace.yaml
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: pnpm-lock.yaml
+        - action: rebuild
+          path: pnpm-workspace.yaml
 
   db:
     build:

@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/schema/*": ["./schema/*"]
+      "@/schema/*": ["./schema/*"],
+      "@/lib/*": ["./lib/*"],
     }
   },
   "include": [

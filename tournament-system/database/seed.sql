@@ -32,22 +32,22 @@ INSERT INTO public.player (name, age, coach, team) VALUES
 --    (registered weight must lie within the division’s min‑max range)
 INSERT INTO public.tournament_player (player_id, division_tournament, registered_weight_kg) VALUES
     ((SELECT player_id FROM public.player WHERE name = 'John Doe'),
-     (SELECT division_tournament_id FROM public.division_tournament WHERE division_name = 'Lightweight'),
+     (SELECT division_tournament FROM public.division_tournament WHERE division_name = 'Lightweight'),
      60.00),                       -- John’s weight falls in Lightweight
 
     ((SELECT player_id FROM public.player WHERE name = 'Jane Smith'),
-     (SELECT division_tournament_id FROM public.division_tournament WHERE division_name = 'Middleweight'),
+     (SELECT division_tournament FROM public.division_tournament WHERE division_name = 'Middleweight'),
      70.00),                       -- Jane’s weight falls in Middleweight
 
     ((SELECT player_id FROM public.player WHERE name = 'Mike Brown'),
-     (SELECT division_tournament_id FROM public.division_tournament WHERE division_name = 'Heavyweight'),
+     (SELECT division_tournament FROM public.division_tournament WHERE division_name = 'Heavyweight'),
      85.00);                      -- Mike’s weight falls in Heavyweight
 
 -- 6. Bracket per division (one simple bracket per weight class)
 INSERT INTO public.bracket (division_tournament, bracket_name) VALUES
-    ((SELECT division_tournament_id FROM public.division_tournament WHERE division_name = 'Lightweight'), 'Bracket A'),
-    ((SELECT division_tournament_id FROM public.division_tournament WHERE division_name = 'Middleweight'), 'Bracket B'),
-    ((SELECT division_tournament_id FROM public.division_tournament WHERE division_name = 'Heavyweight'), 'Bracket C');
+    ((SELECT division_tournament FROM public.division_tournament WHERE division_name = 'Lightweight'), 'Bracket A'),
+    ((SELECT division_tournament FROM public.division_tournament WHERE division_name = 'Middleweight'), 'Bracket B'),
+    ((SELECT division_tournament FROM public.division_tournament WHERE division_name = 'Heavyweight'), 'Bracket C');
 
 -- 7. Initial matches – slots (player_1 / player_2) are left NULL;
 --    the “finalize_match” function will populate them when results are recorded.

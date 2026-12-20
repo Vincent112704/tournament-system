@@ -22,24 +22,24 @@ INSERT INTO public.division_tournament (tournament_id, division_name) VALUES
     ((SELECT tournament_id FROM public.tournament ORDER BY tournament_id DESC LIMIT 1), 'Middleweight'),
     ((SELECT tournament_id FROM public.tournament ORDER BY tournament_id DESC LIMIT 1), 'Heavyweight');
 
--- 4. Players (name, age, coach, team)
-INSERT INTO public.player (name, age, coach, team) VALUES
-    ('John Doe',       22, 'Coach A', 'Team Philippines'),
-    ('Jane Smith',     24, 'Coach B', 'Team Negros'),
-    ('Mike Brown',     28, 'Coach C', 'Team Dumaguete');
+-- 4. Players (FirstName, MiddleName, LastName, age, coach, team)
+INSERT INTO public.player ("FirstName", "MiddleName", "LastName", age, coach, team) VALUES
+    ('John', 'Michael', 'Doe', 22, 'Coach A', 'Team Philippines'),
+    ('Jane', 'Elizabeth', 'Smith', 24, 'Coach B', 'Team Negros'),
+    ('Mike', 'David', 'Brown', 28, 'Coach C', 'Team Dumaguete');
 
 -- 5. Register each player in the appropriate weight division
 --    (registered weight must lie within the division’s min‑max range)
 INSERT INTO public.tournament_player (player_id, division_tournament, registered_weight_kg) VALUES
-    ((SELECT player_id FROM public.player WHERE name = 'John Doe'),
+    ((SELECT player_id FROM public.player WHERE "FirstName" = 'John' AND "LastName" = 'Doe'),
      (SELECT division_tournament FROM public.division_tournament WHERE division_name = 'Lightweight'),
      60.00),                       -- John’s weight falls in Lightweight
 
-    ((SELECT player_id FROM public.player WHERE name = 'Jane Smith'),
+    ((SELECT player_id FROM public.player WHERE "FirstName" = 'Jane' AND "LastName" = 'Smith'),
      (SELECT division_tournament FROM public.division_tournament WHERE division_name = 'Middleweight'),
      70.00),                       -- Jane’s weight falls in Middleweight
 
-    ((SELECT player_id FROM public.player WHERE name = 'Mike Brown'),
+    ((SELECT player_id FROM public.player WHERE "FirstName" = 'Mike' AND "LastName" = 'Brown'),
      (SELECT division_tournament FROM public.division_tournament WHERE division_name = 'Heavyweight'),
      85.00);                      -- Mike’s weight falls in Heavyweight
 

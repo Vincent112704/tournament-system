@@ -1,6 +1,5 @@
 TODO:
-    - Update Player table name column. Currently name column is full name of player it has to be decomposed to:
-    LastName, FirstName, MiddleName so players can be filtered by LastName
+    - Need to add a test runner
     - Add APIs for the following:
         - Creating, Reading, Updating, and deleting tournaments
         - Creating, Reading, Updating, and deleting players

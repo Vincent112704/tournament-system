@@ -253,16 +253,20 @@ tournament-system/
 ├── modules/
 │   ├── players/
 │   │   ├── repository/
-│   │   └── service/
+│   │   ├── service/
+│   │   └── controller/
 │   ├── tournament/
 │   │   ├── repository/
-│   │   └── service/
+│   │   ├── service/
+│   │   └── controller/
 │   ├── brackets/
 │   │   ├── repository/
-│   │   └── service/
+│   │   ├── service/
+│   │   └── controller/
 │   └── matches/
 │       ├── repository/
-│       └── service/
+│       ├── service/
+│       └── controller/
 ├── lib/
 │   ├── supabase/
 │   ├── auth/

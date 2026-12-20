@@ -34,9 +34,9 @@ BEGIN
         VALUES (t, 'test-light') RETURNING division_tournament INTO d;
     INSERT INTO public.division_tournament(tournament_id, division_name)
         VALUES (t, 'test-heavy') RETURNING division_tournament INTO d2;
-    INSERT INTO public.player(name, age, coach, team) VALUES ('A', 20, 'Coach', 'Team') RETURNING player_id INTO p1;
-    INSERT INTO public.player(name, age, coach, team) VALUES ('B', 21, 'Coach', 'Team') RETURNING player_id INTO p2;
-    INSERT INTO public.player(name, age, coach, team) VALUES ('C', 22, 'Coach', 'Team') RETURNING player_id INTO p3;
+    INSERT INTO public.player("FirstName","MiddleName","LastName", age, coach, team) VALUES ('A', 'B', 'C', 20, 'Coach', 'Team') RETURNING player_id INTO p1;
+    INSERT INTO public.player("FirstName","MiddleName","LastName", age, coach, team) VALUES ('D', 'E', 'F', 21, 'Coach', 'Team') RETURNING player_id INTO p2;
+    INSERT INTO public.player("FirstName","MiddleName","LastName", age, coach, team) VALUES ('G', 'H', 'I', 22, 'Coach', 'Team') RETURNING player_id INTO p3;
     -- Both inclusive endpoints are accepted, and multi-division entry is allowed.
     INSERT INTO public.tournament_player(player_id, division_tournament, registered_weight_kg)
         VALUES (p1, d, 60) RETURNING tournament_player_id INTO r1;
@@ -51,8 +51,9 @@ BEGIN
     PERFORM pg_temp.expect_failure(format('UPDATE public.tournament_player SET registered_weight_kg=59 WHERE tournament_player_id=%L',r1), 'boundaries');
     PERFORM pg_temp.expect_failure(format('UPDATE public.tournament_player SET registered_weight_kg=''NaN'' WHERE tournament_player_id=%L',r1), 'check constraint');
     PERFORM pg_temp.expect_failure('UPDATE public.weight_division SET min_weight=61 WHERE division_name=''test-light''', 'boundaries');
-    PERFORM pg_temp.expect_failure('INSERT INTO public.player(name,age,coach,team) VALUES ('' '',20,''C'',''T'')','check constraint');
-    PERFORM pg_temp.expect_failure('INSERT INTO public.player(name,age,coach,team) VALUES (''X'',-1,''C'',''T'')','check constraint');
+    -- Empty FirstName now triggers the check constraint (MiddleName/LastName are non‑empty)
+    PERFORM pg_temp.expect_failure('INSERT INTO public.player("FirstName","MiddleName","LastName",age,coach,team) VALUES ('' '', ''X'', ''Y'', 20, ''C'', ''T'')','check constraint');
+    PERFORM pg_temp.expect_failure('INSERT INTO public.player("FirstName","MiddleName","LastName",age,coach,team) VALUES (''X'', ''Y'', ''Z'', -1, ''C'', ''T'')','check constraint');
     INSERT INTO public.bracket(division_tournament,bracket_name) VALUES (d,'Main') RETURNING bracket_id INTO b;
     INSERT INTO public.bracket(division_tournament,bracket_name) VALUES (d,'Additional') RETURNING bracket_id INTO b2;
     INSERT INTO public.match(bracket_id,round_number) VALUES (b,2) RETURNING match_id INTO final;

@@ -21,6 +21,7 @@
     "paths": {
       "@/schema/*": ["./schema/*"],
       "@/lib/*": ["./lib/*"],
+      "@/modules/*": ["./modules/*"],
     }
   },
   "include": [

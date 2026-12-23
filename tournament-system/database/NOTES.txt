@@ -1,5 +1,5 @@
 TODO:
-    - Need to add a test runner
+    - Need to add a test runner (already added still need to creat test cases)
     - Add APIs for the following:
         - Creating, Reading, Updating, and deleting tournaments
         - Creating, Reading, Updating, and deleting players

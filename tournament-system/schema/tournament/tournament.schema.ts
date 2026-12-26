@@ -39,5 +39,6 @@ export const DivisionTournamentSchema = z.object({
 });
 
 export type DivisionTournamentSchemaType = z.infer<typeof DivisionTournamentSchema>;
+export type CreateTournamentSchemaType = z.infer<typeof CreateTournamentSchema>;
 export type TournamentSchemaType = z.infer<typeof TournamentSchema>;
 

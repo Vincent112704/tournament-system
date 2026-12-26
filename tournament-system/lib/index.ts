@@ -11,6 +11,7 @@ export async function CreateDatabaseQuery(query : string) {
         
         return { data, error };
     } else {
+
         const { rows } = await pool.query(query);
         return { rows };
     }

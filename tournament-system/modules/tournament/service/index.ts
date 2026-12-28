@@ -23,7 +23,9 @@ import { CreateTournamentRepository } from "@/modules/tournament/repository/inde
 
     try {
       await CreateTournamentRepository(body)
-    } catch (error) { }
+    } catch (error) { 
+      throw error
+    }
 
     /**
      * TODO:

@@ -1,0 +1,5 @@
+Use AAA pattern (Arrange, Act, Assert) when unit testing
+
+1. Arrange: Prepare the inputs.
+2. Act: Execute the function.
+3. Assert: Verify the output.

@@ -10,7 +10,9 @@
     "test": "vitest",
     "test:run": "vitest run",
     "db:migrate": "",
-    "db:seed": ""
+    "db:seed": "",
+    "test:unit": "vitest run tests/unit/",
+    "test:integration": "vitest run tests/integration/"
   },
   "dependencies": {
     "@supabase/server": "^1.9.2",

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { CreateTournamentSchema } from "@/schema/tournament/tournament.schema";
+import { CreateTournamentSchema, TournamentSchema } from "@/schema/tournament/tournament.schema";
 import { ZodError, z } from "zod";
 import { CreateTournamentService } from "@/modules/tournament/service/index";
 
@@ -20,3 +20,17 @@ import { CreateTournamentService } from "@/modules/tournament/service/index";
     }
 
  }
+
+
+//  export async function GetTournamentController(req: NextRequest) {
+//     try {
+
+//         const body = await req.json()
+//         const parsedBody = TournamentSchema.parse(body)
+
+
+    
+//     }
+
+
+// }

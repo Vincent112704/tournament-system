@@ -1,8 +1,7 @@
-import { NextResponse } from "next/server";
-import { type CreateTournamentSchemaType } from "@/schema/tournament/tournament.schema"
+import { NextRequest } from "next/server";
+import { CreateTournamentController } from "@/modules/tournament/controller/index";
 
-
-export async function POST(Tournament: CreateTournamentSchemaType){
-    
+export async function POST(req: NextRequest) {
+  return await CreateTournamentController(req);
 }
 

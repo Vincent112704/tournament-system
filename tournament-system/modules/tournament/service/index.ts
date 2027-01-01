@@ -27,13 +27,7 @@ import { CreateTournamentRepository } from "@/modules/tournament/repository/inde
       throw error
     }
 
-    /**
-     * TODO:
-     *  - Check for duplicate tournament name in db
-     *  - Create a new tournament in the db
-     
-     *  
-     */
+    
 
     
 

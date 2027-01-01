@@ -1,0 +1,10 @@
+Notes for Tournament Management System
+======================================
+
+Last updated: 1/1/2027
+
+- Working directory: c:\Users\USER\codes\Tournament_Manager_App\tournament-system
+- This file was edited via the CLI/editor tool to verify edit capability.
+
+Next steps:
+- Add project notes here as needed.

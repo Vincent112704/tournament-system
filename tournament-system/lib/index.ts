@@ -3,7 +3,7 @@ import { pool } from "@/lib/db/client";
 import { type AllowedMethodsType } from "@/schema/types";
 import { z } from "zod";
 
-export async function CreateDatabaseQuery(table: string, METHOD: AllowedMethodsType, body: Record<string, any>) {
+export async function CreateDatabaseQuery(table: string, METHOD: AllowedMethodsType, body = {} as Record<string, any>) {
     if (process.env.NODE_ENV === "production") {
         await RunSupabaseQuery(table, body, METHOD)
         
@@ -27,7 +27,11 @@ async function RunSupabaseQuery(table: string, body: Record<string, any>, METHOD
             break
         }
         case "GET": {
-            result = await supabase.from(table).select();
+            if (Object.keys(body).length > 0) {
+                result = await supabase.from(table).select().eq(Object.keys(body)[0], Object.values(body)[0]);
+            } else {
+                result = await supabase.from(table).select();
+            }
             break
         }
     }
@@ -53,7 +57,13 @@ function queryBuilder(table: string, METHOD: AllowedMethodsType, body: Record<st
             return { text: `INSERT INTO ${table} (${column_names}) VALUES (${values.map((_, index) => `$${index + 1}`).join(", ")})`,
                 values: values
             };
-        case "GET":
-            return { text: `SELECT * FROM ${table}`, values: [] };
+        case "GET": {
+
+            if (Object.keys(body).length > 0) {
+                return { text: `SELECT * FROM ${table} WHERE ${Object.keys(body)[0]} = $1`, values: [Object.values(body)[0]] };
+            } else { //we might have to add pagination here later on, put in tech debt for now
+                return { text: `SELECT * FROM ${table}`, values: [] };
+            }
+        }
     }
 }

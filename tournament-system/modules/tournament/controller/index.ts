@@ -10,10 +10,11 @@ import { CreateTournamentService } from "@/modules/tournament/service/index";
         const parsedBody = CreateTournamentSchema.parse(body)
 
         const result = await CreateTournamentService(parsedBody)
-
+        
         return NextResponse.json({ message: "Tournament created successfully", data: result }, { status: 201 })
     } catch (error){
         if (error instanceof ZodError) {
+            console.error("Validation error:", error);
             return NextResponse.json({ error: z.treeifyError(error) }, { status: 400 })
         } 
 
